@@ -1,0 +1,237 @@
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #1a1a1a;
+  background-color: #f4f7f6;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.setup-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #4a5568;
+  display: block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.block-config {
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+input[type="number"] {
+  padding: 0.5rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  width: 80px;
+  font-family: inherit;
+}
+
+select {
+  padding: 0.5rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+  margin-top: 1rem;
+}
+
+.btn-primary:hover {
+  background: #4338ca;
+}
+
+/* Print View Styling */
+.print-container {
+  display: none;
+  background: white;
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+
+  .setup-container {
+    display: none !important;
+  }
+
+  .print-container {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: white;
+    margin: 0;
+    padding: 0;
+  }
+
+  #app {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .page-break {
+    page-break-after: always;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .target-number {
+    font-size: 60pt;
+    font-weight: 800;
+    background: #f0f0f0;
+    padding: 15px 60px;
+    border-radius: 10px;
+    margin-bottom: 3pt;
+    min-width: 250px;
+    text-align: center;
+  }
+
+  .numbers-grid {
+    display: flex;
+    justify-content: space-around;
+    width: 90%;
+    padding-top: 30pt;
+  }
+
+  .sub-number {
+    font-size: 28pt;
+    font-weight: 500;
+  }
+
+  /* Decorative lines matching the screenshot */
+  .decorative-lines {
+    width: 90%;
+    margin-top: 40pt;
+  }
+
+  .line {
+    border-bottom: 1pt solid #ccc;
+    height: 60pt;
+    width: 100%;
+  }
+}
+
+/* On-screen preview (non-print) */
+.preview-mode .print-container {
+  display: block !important;
+  margin: 2rem auto;
+  border: 1px solid #ddd;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.15);
+  background: white;
+  max-width: 1000px;
+}
+
+.preview-mode .page-break {
+  height: 700px;
+  border-bottom: 2px dashed #ccc;
+  page-break-after: auto;
+  /* Show all on same scrollable view */
+}
+
+.preview-mode .setup-container {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* Floating Toggle Button */
+.preview-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+  transition: all 0.2s;
+}
+
+.preview-toggle:hover {
+  transform: translateY(-2px);
+  background: #4338ca;
+}
